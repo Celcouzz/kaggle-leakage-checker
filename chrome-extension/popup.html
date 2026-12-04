@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaggle Leakage Checker</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">PEMINDAI LOKAL · SCIKIT-LEARN</p>
+    <h1>Kaggle Leakage Checker</h1>
+    <p>Temukan pola kebocoran data di kode Python sebelum mengandalkan skor validasi.</p>
+    <button type="button" id="scan-page">Pindai halaman Kaggle</button>
+    <button type="button" id="allow-editor" class="secondary" hidden>Izinkan akses editor Kaggle</button>
+    <p class="hint">Buka notebook di editor Kaggle. Untuk memeriksa juga sel yang tersembunyi, pilih file .ipynb di bawah.</p>
+
+    <form id="upload">
+      <label for="file">Pindai seluruh notebook</label>
+      <input id="file" type="file" accept=".ipynb,.py" required>
+      <button type="submit">Pindai file</button>
+    </form>
+
+    <details class="manual">
+      <summary>Tempel kode Python</summary>
+      <form id="paste-form">
+        <label for="paste">Kode Python beserta import</label>
+        <textarea id="paste" rows="5" required spellcheck="false"></textarea>
+        <button type="submit">Pindai kode</button>
+      </form>
+    </details>
+
+    <button type="button" class="secondary" id="demo">Coba contoh</button>
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">Hasil pemindaian</h2>
+      <p id="status" role="status" aria-live="polite">Pilih sumber kode untuk memulai.</p>
+      <div id="results"></div>
+    </section>
+    <p class="hint">Kode dipindai di browser tanpa dijalankan atau dikirim ke layanan lain.</p>
+  </main>
+</body>
+</html>

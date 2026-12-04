@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Kaggle Leakage Checker",
+  "version": "0.2.0",
+  "description": "Pindai potensi data leakage pada kode Python Kaggle langsung di Chrome.",
+  "permissions": ["activeTab", "scripting"],
+  "optional_host_permissions": ["https://kkb-production.jupyter-proxy.kaggle.net/*"],
+  "action": {
+    "default_title": "Kaggle Leakage Checker",
+    "default_popup": "popup.html"
+  }
+}
